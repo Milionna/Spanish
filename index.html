@@ -11,8 +11,6 @@
 <meta name="theme-color" content="#f3f8f4">
 <style>
 :root{--bg:#f4f8fb;--card:#fff;--tx:#1e293b;--mut:#64748b;--ac:#3b82f6;--ach:#1d4ed8;--lt:#eff6ff;--mk:#1d4ed8;--sh:0 4px 20px -2px rgba(59,130,246,.08);--ok:#d1fae5;--okt:#065f46;--bad:#fee2e2;--badt:#991b1b;--bd:#cbd5e1;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a2b;--card:#17243a;--tx:#e6eefc;--mut:#94a8c7;--ac:#4d8dff;--ach:#2f6fe0;--lt:#1d3354;--mk:#9cc2ff;--sh:none;--ok:#24472f;--okt:#a6e8bb;--bad:#4f2a2a;--badt:#ffb4b4;--bd:#3a3844}}
-:root[data-theme="dark"]{--bg:#0f1a2b;--card:#17243a;--tx:#e6eefc;--mut:#94a8c7;--ac:#4d8dff;--ach:#2f6fe0;--lt:#1d3354;--mk:#9cc2ff;--sh:none;--ok:#24472f;--okt:#a6e8bb;--bad:#4f2a2a;--badt:#ffb4b4;--bd:#3a3844}
 *{box-sizing:border-box}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--tx);font:19px/1.55 -apple-system,"SF Pro Text",system-ui,Roboto,sans-serif;-webkit-text-size-adjust:100%}
@@ -39,7 +37,7 @@ select{border:1.5px solid var(--bd);background:var(--card);border-radius:10px;pa
 input[type=text],textarea{width:100%;border:1.5px solid var(--bd);background:var(--card);border-radius:14px;padding:10px 14px;margin-top:6px}
 .fb{font-size:16px;margin-top:8px;color:var(--mut)}
 .story{font-size:21px;line-height:2;white-space:pre-line}.r{border-radius:14px;padding:12px 14px;margin:10px 0;font-size:17px;line-height:1.6}.r1{background:#dfe8ff;color:#2b2a33}.r2{background:#ffe3d3;color:#2b2a33}.tip{background:#fde9b8;color:#2b2a33;border-radius:14px;padding:12px 14px;margin:10px 0;font-size:17px}
-.hp-word{background:#e0f2fe;color:#0369a1;padding:2px 6px;border-radius:6px;font-weight:600;cursor:pointer}@media(prefers-color-scheme:dark){.hp-word{background:#1d3354;color:#9cc2ff}}.vrow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--bd)}.vadd{border:1px solid var(--bd);background:var(--card);border-radius:10px;padding:4px 10px;cursor:pointer}.hp-text{white-space:pre-line}
+.hp-word{background:#e0f2fe;color:#0369a1;padding:2px 6px;border-radius:6px;font-weight:600;cursor:pointer}.vrow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--bd)}.vadd{border:1px solid var(--bd);background:var(--card);border-radius:10px;padding:4px 10px;cursor:pointer}.hp-text{white-space:pre-line}
 .fig{margin:12px 0}.fig img{width:100%;border-radius:14px;display:block}.fig figcaption{font-size:12px;color:var(--mut);text-align:right;margin-top:4px}.nv{--gold:#e8b23a;--red:#c42a45;--line:var(--bd);--ink:var(--tx);--no:var(--bad)}
 .nv{
 h1{font:700 2.3rem/1.1 Georgia,serif;margin:0;color:var(--red)}
@@ -72,8 +70,6 @@ input{width:9em}
 @keyframes fall{to{transform:translate(40px,110vh) rotate(360deg)}}
 </style>
 <style>:root:root{--bg:#f3f8f4;--ac:#b3203a;--ach:#8c152c;--lt:#e7f4ea;--mk:#146c43;--bd:#c5d9cc;--sh:0 4px 18px rgba(20,108,67,.12)}
-@media(prefers-color-scheme:dark){:root:root:not([data-theme="light"]){--bg:#0d201a;--card:#163229;--ac:#c9334d;--ach:#a8243c;--lt:#20463a;--mk:#a6e8bb;--bd:#386052;--sh:none}}
-:root:root[data-theme="dark"]{--bg:#0d201a;--card:#163229;--ac:#c9334d;--ach:#a8243c;--lt:#20463a;--mk:#a6e8bb;--bd:#386052;--sh:none}
 .card{border:1px solid var(--bd);border-top:4px solid #2e8b57}
 h1::before{content:"🎄 "}.nv h1::before{content:""}
 main::before{content:"🔴 🟡 🟢 🔵 🔴 🟡 🟢 🔵 🔴";display:block;text-align:center;font-size:12px;letter-spacing:6px;white-space:nowrap;overflow:hidden;border-top:2px solid #2e8b57;margin-bottom:10px}
@@ -85,6 +81,7 @@ a.card[href="#navidad"] b{font:700 34px/1.2 Georgia,serif;margin-bottom:6px}
 a.card[href="#navidad"]::before{content:"✨ 🎅 🎁 ✨";display:block;font-size:30px;margin-bottom:6px}
 @media(prefers-reduced-motion:reduce){.flake{display:none}}
 </style>
+<style>:root{color-scheme:light}body{background:var(--bg);color:var(--tx)}</style>
 </head>
 <body>
 <main id="app"></main>
@@ -299,6 +296,5 @@ async function chk(){try{const r=await fetch(location.pathname+'?nc='+Date.now()
 if(o&&o!==h)location.replace(location.pathname+'?v='+Date.now())}catch(e){}}
 chk();document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})})();
 </script>
-<script>for(let i=0;i<28;i++){const f=document.createElement('span');f.textContent='❄';f.className='flake';f.setAttribute('aria-hidden','true');f.style.cssText=`left:${Math.random()*94}%;font-size:${10+Math.random()*12}px;animation-duration:${8+Math.random()*9}s;animation-delay:${-Math.random()*17}s`;document.body.append(f)}</script>
 </body>
 </html>
