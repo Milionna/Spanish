@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Español A2">
-<meta name="theme-color" content="#f4f8fb">
+<meta name="theme-color" content="#f3f8f4">
 <style>
 :root{--bg:#f4f8fb;--card:#fff;--tx:#1e293b;--mut:#64748b;--ac:#3b82f6;--ach:#1d4ed8;--lt:#eff6ff;--mk:#1d4ed8;--sh:0 4px 20px -2px rgba(59,130,246,.08);--ok:#d1fae5;--okt:#065f46;--bad:#fee2e2;--badt:#991b1b;--bd:#cbd5e1;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a2b;--card:#17243a;--tx:#e6eefc;--mut:#94a8c7;--ac:#4d8dff;--ach:#2f6fe0;--lt:#1d3354;--mk:#9cc2ff;--sh:none;--ok:#24472f;--okt:#a6e8bb;--bad:#4f2a2a;--badt:#ffb4b4;--bd:#3a3844}}
@@ -40,12 +40,117 @@ input[type=text],textarea{width:100%;border:1.5px solid var(--bd);background:var
 .fb{font-size:16px;margin-top:8px;color:var(--mut)}
 .story{font-size:21px;line-height:2;white-space:pre-line}.r{border-radius:14px;padding:12px 14px;margin:10px 0;font-size:17px;line-height:1.6}.r1{background:#dfe8ff;color:#2b2a33}.r2{background:#ffe3d3;color:#2b2a33}.tip{background:#fde9b8;color:#2b2a33;border-radius:14px;padding:12px 14px;margin:10px 0;font-size:17px}
 .hp-word{background:#e0f2fe;color:#0369a1;padding:2px 6px;border-radius:6px;font-weight:600;cursor:pointer}@media(prefers-color-scheme:dark){.hp-word{background:#1d3354;color:#9cc2ff}}.vrow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--bd)}.vadd{border:1px solid var(--bd);background:var(--card);border-radius:10px;padding:4px 10px;cursor:pointer}.hp-text{white-space:pre-line}
+.fig{margin:12px 0}.fig img{width:100%;border-radius:14px;display:block}.fig figcaption{font-size:12px;color:var(--mut);text-align:right;margin-top:4px}.nv{--gold:#e8b23a;--red:#c42a45;--line:var(--bd);--ink:var(--tx);--no:var(--bad)}
+.nv{
+h1{font:700 2.3rem/1.1 Georgia,serif;margin:0;color:var(--red)}
+h2{font:700 1.35rem Georgia,serif;margin:36px 0 10px;border-bottom:3px solid var(--gold)}
+button,input{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:8px;padding:7px 12px}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold)}
+.sel{border-color:var(--gold);border-width:3px}
+.ok{background:var(--ok)}.no{background:var(--no)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px}
+.pairs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+input{width:9em}
+.tree{position:relative;max-width:460px;margin:auto}
+.tree svg{display:block;width:100%}
+.ball{position:absolute;width:19%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:2px solid #ffd93b;padding:2px;font:700 clamp(.66rem,2.8vw,.85rem)/1.15 system-ui,sans-serif;color:#fff;background:#d92b2b}
+.ball.y{background:#ffb21e;color:#14342b}.ball.g{background:#8a9a1f}
+.ball.open{border:5px solid #fff}
+.ball.star{width:22%;border:0;color:#14342b;background:#ffb21e;border-radius:0;clip-path:polygon(50% 0,64% 33%,100% 36%,73% 60%,82% 97%,50% 77%,18% 97%,27% 60%,0 36%,36% 33%)}
+.ball.star.open{background:#ffe27a}
+#tr{text-align:center;font-size:1.4rem;font-weight:700;min-height:2.2em}
+.snow{position:fixed;top:-30px;color:#fff;text-shadow:0 0 3px #5b87a8;pointer-events:none;z-index:5;animation:fall linear infinite}
+
+@media(prefers-reduced-motion:reduce){.snow{display:none}}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.cards button{display:flex;flex-direction:column;align-items:center;gap:6px;border-radius:16px}
+.cards span{font-size:2.8rem}
+.pairs.help button::after{content:attr(data-ru);display:block;font-size:.85em;opacity:.75}
+
+}
+@keyframes fall{to{transform:translate(40px,110vh) rotate(360deg)}}
 </style>
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="manifest" href="manifest.json">
+<style>:root:root{--bg:#f3f8f4;--ac:#b3203a;--ach:#8c152c;--lt:#e7f4ea;--mk:#146c43;--bd:#c5d9cc;--sh:0 4px 18px rgba(20,108,67,.12)}
+@media(prefers-color-scheme:dark){:root:root:not([data-theme="light"]){--bg:#0d201a;--card:#163229;--ac:#c9334d;--ach:#a8243c;--lt:#20463a;--mk:#a6e8bb;--bd:#386052;--sh:none}}
+:root:root[data-theme="dark"]{--bg:#0d201a;--card:#163229;--ac:#c9334d;--ach:#a8243c;--lt:#20463a;--mk:#a6e8bb;--bd:#386052;--sh:none}
+.card{border:1px solid var(--bd);border-top:4px solid #2e8b57}
+h1::before{content:"🎄 "}.nv h1::before{content:""}
+main::before{content:"🔴 🟡 🟢 🔵 🔴 🟡 🟢 🔵 🔴";display:block;text-align:center;font-size:12px;letter-spacing:6px;white-space:nowrap;overflow:hidden;border-top:2px solid #2e8b57;margin-bottom:10px}
+.flake{position:fixed;top:-30px;color:#fff;text-shadow:0 0 3px #5b87a8;pointer-events:none;z-index:9;animation:drop linear infinite}
+@keyframes drop{to{transform:translate(40px,110vh) rotate(360deg)}}
+.nv .snow{display:none}
+a.card[href="#navidad"]{background:linear-gradient(135deg,#b3203a,#7d1029 55%,#14603f);color:#fff;border:3px solid #ffd54a;border-radius:22px;padding:30px 18px;margin:18px 0;text-align:center;font-size:19px;box-shadow:0 0 22px rgba(255,200,60,.55)}
+a.card[href="#navidad"] b{font:700 34px/1.2 Georgia,serif;margin-bottom:6px}
+a.card[href="#navidad"]::before{content:"✨ 🎅 🎁 ✨";display:block;font-size:30px;margin-bottom:6px}
+@media(prefers-reduced-motion:reduce){.flake{display:none}}
+</style>
 </head>
 <body>
 <main id="app"></main>
+<template id="nv-tpl"><div class="nv">
+<h1>🎄 La Navidad en España</h1>
+<p>Vocabulario, lectura y dos actividades, nivel A1–A2.</p>
+<h2>Palabras nuevas</h2>
+<p>Toca la estrella o una bola para ver la traducción.</p>
+<div class="tree" id="tree"><svg viewBox="0 0 100 115" aria-hidden="true"><ellipse cx="50" cy="111" rx="26" ry="3" fill="#f4d8a8"/><rect x="45" y="96" width="10" height="15" fill="#9c2b24"/><path fill="#078a2e" d="M50 48 Q69.2 89 98 101 Q88.4 95 78.8 101 Q69.2 95 59.6 101 Q50.0 95 40.400000000000006 101 Q30.799999999999997 95 21.200000000000003 101 Q11.600000000000009 95 2.0 101 Q30.799999999999997 89 50 48Z"/><path fill="#0b7a27" d="M50 31 Q66.8 69 92 81 Q83.6 75 75.2 81 Q66.8 75 58.4 81 Q50.0 75 41.599999999999994 81 Q33.199999999999996 75 24.799999999999997 81 Q16.39999999999999 75 8.0 81 Q33.2 69 50 31Z"/><path fill="#169c4c" d="M50 20 Q63.6 50 84 62 Q77.2 56 70.4 62 Q63.6 56 56.8 62 Q50.0 56 43.2 62 Q36.4 56 29.6 62 Q22.800000000000004 56 16.0 62 Q36.4 50 50 20Z"/><path fill="#1fbb6c" d="M50 10 Q60.0 31 75 43 Q70.0 37 65.0 43 Q60.0 37 55.0 43 Q50.0 37 45.0 43 Q40.0 37 35.0 43 Q30.0 37 25.0 43 Q40.0 31 50 10Z"/><path d="M30 30Q50 42 73 36" fill="none" stroke="#f6d743" stroke-width=".4"/><path d="M30 30Q50 42 73 36" fill="none" stroke="#ffd93b" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="0 6"/><path d="M75 43Q62 68 28 66" fill="none" stroke="#f6d743" stroke-width=".4"/><path d="M75 43Q62 68 28 66" fill="none" stroke="#ffd93b" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="0 6"/><path d="M13 71Q48 94 87 70" fill="none" stroke="#f6d743" stroke-width=".4"/><path d="M13 71Q48 94 87 70" fill="none" stroke="#ffd93b" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="0 6"/></svg></div>
+<p id="tr" aria-live="polite">Нажми на звезду или шар 🎁</p>
+
+<h2>Vocabulario con dibujos</h2>
+<p>Нажми на карточку, чтобы увидеть перевод.</p>
+<div class="cards" id="cards"></div>
+
+<h2>Lee: La Navidad y el Año Nuevo en España</h2>
+<p>En España, las fiestas de Navidad son muy largas. Empiezan el 22 de diciembre con el sorteo de la Lotería de Navidad. Ese día, los niños del colegio de San Ildefonso cantan los números y los premios.</p>
+<p>El 24 de diciembre es Nochebuena. Las familias cenan juntas, comen marisco, carne o pescado y, de postre, turrón y polvorones. Muchas casas tienen un árbol de Navidad y un belén. El 25 de diciembre es Navidad y la gente come otra vez con su familia.</p>
+<p>El 31 de diciembre es Nochevieja. A medianoche, los españoles comen doce uvas, una con cada campanada del reloj. Dicen que las uvas traen buena suerte para el año nuevo. Después, muchos jóvenes salen de fiesta.</p>
+<p>Los niños esperan con ilusión a los Reyes Magos: Melchor, Gaspar y Baltasar. La tarde del 5 de enero hay una cabalgata en las calles y los Reyes tiran caramelos. El 6 de enero los niños abren sus regalos y las familias comen el roscón de Reyes.</p>
+
+<h2>1. Une la palabra con su definición</h2>
+<p><button id="help" aria-pressed="false">🇷🇺 Показать перевод</button></p>
+<div class="pairs" id="pairs"></div>
+
+<h2>2. Elige la respuesta correcta</h2>
+<div id="quiz"></div>
+
+</div></template>
+<script>
+function navidad(){app.onclick=app.oninput=app.onchange=null;
+app.innerHTML='<a class="back" href="#">🏠 На главную</a>'+document.getElementById("nv-tpl").innerHTML;
+
+const $=id=>document.getElementById(id);
+const mix=a=>{const r=[...a];for(let i=r.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[r[i],r[j]]=[r[j],r[i]]}return r};
+const el=(tag,text,parent)=>{const e=document.createElement(tag);e.textContent=text;parent.append(e);return e};
+
+const words=[["el turrón","un dulce típico con almendras"],["el belén","figuras que representan el nacimiento de Jesús"],["el villancico","una canción de Navidad"],["la Nochebuena","la noche del 24 de diciembre"],["la Nochevieja","la última noche del año"],["el regalo","algo que das a otra persona"]];
+let pick=null;
+const L=mix(words),R=mix(words);
+L.forEach((w,i)=>{[[w,0],[R[i],1]].forEach(([x,side])=>{const b=el("button",x[side],$("pairs"));b.onclick=()=>{
+ if(!pick||pick.side===side){pick&&pick.b.classList.remove("sel");pick={b,x,side};b.classList.add("sel");return}
+ const p=pick;pick=null;p.b.classList.remove("sel");
+ if(p.x===x){[p.b,b].forEach(n=>{n.classList.add("ok");n.disabled=true})}
+ else{[p.b,b].forEach(n=>{n.classList.add("no");setTimeout(()=>n.classList.remove("no"),700)})}
+}})});
+
+[["¿Qué comen muchos españoles a medianoche el 31 de diciembre?",["12 uvas","12 galletas","12 nueces"]],
+["¿Quiénes traen regalos el 6 de enero?",["Los Reyes Magos","Los abuelos de Belén","Los pastores"]],
+["¿Qué se celebra el 22 de diciembre?",["El sorteo de la Lotería de Navidad","La Cabalgata de Reyes","La Nochevieja"]],
+["¿Qué dulce se come el día de Reyes?",["El roscón","La paella","El gazpacho"]]
+].forEach(([q,opts])=>{el("div",q,$("quiz"));const row=el("div","",$("quiz"));row.className="row";
+ mix(opts).forEach(o=>{const b=el("button",o,row);b.onclick=()=>{row.querySelectorAll("button").forEach(n=>n.className="");b.className=o===opts[0]?"ok":"no"}})});
+
+const vocab=[[["la estrella","звезда"]],[["el árbol","ёлка, дерево"],["la nieve","снег"]],[["el turrón","туррон (сладость с миндалём)"],["el belén","рождественский вертеп"]],[["el villancico","рождественская песня"],["el regalo","подарок"],["las uvas","виноград"]],[["la Nochebuena","сочельник, 24 декабря"],["la Nochevieja","новогодняя ночь"]],[["los Reyes Magos","волхвы"],["el roscón","пирог-кольцо на День волхвов"]]];
+const pos=[[50,8],[50,24],[39,38],[61,40],[28,54],[50,51],[72,55],[37,68],[63,70],[16,83],[39,85],[61,84],[84,83]];
+vocab.flat().forEach(([es,ru],i)=>{const b=el("button",i?es.replace(/^(el|la|las|los) /,"$1\n"):"★",$("tree"));b.className="ball "+(i?["","y","","g"][i%4]:"star");b.style.cssText=`left:${pos[i][0]}%;top:${pos[i][1]}%;white-space:pre-line`;b.setAttribute("aria-label",es);b.onclick=()=>{$("tree").querySelectorAll(".open").forEach(n=>n.classList.remove("open"));b.classList.add("open");$("tr").textContent=es+" — "+ru}});
+for(let i=0;i<35;i++){const f=el("span","❄",app.querySelector(".nv"));f.className="snow";f.setAttribute("aria-hidden","true");f.style.left=Math.random()*95+"%";f.style.fontSize=10+Math.random()*14+"px";f.style.animationDuration=7+Math.random()*9+"s";f.style.animationDelay=-Math.random()*16+"s"}
+const ruW=["туррон (сладость с миндалём)","рождественский вертеп","рождественская песня","сочельник","новогодняя ночь","подарок"];
+const ruD=["типичная сладость с миндалём","фигурки, изображающие рождение Иисуса","песня про Рождество","ночь 24 декабря","последняя ночь года","то, что ты даришь другому человеку"];
+$("pairs").querySelectorAll("button").forEach(b=>{const t=b.textContent;words.forEach((w,i)=>{if(w[0]===t)b.dataset.ru=ruW[i];if(w[1]===t)b.dataset.ru=ruD[i]})});
+$("help").onclick=()=>{const on=$("pairs").classList.toggle("help");$("help").setAttribute("aria-pressed",on);$("help").textContent=on?"Скрыть перевод":"🇷🇺 Показать перевод"};
+"🎶|el villancico|рождественская песня;🕯️|la vela|свеча;🎄|el árbol de Navidad|новогодняя ёлка;🎁|el regalo|подарок;👑|los Reyes Magos|волхвы;⛪|la iglesia|церковь;👼|el ángel|ангел;⭐|la estrella|звезда;👨‍👩‍👦|el belén|рождественский вертеп;🌿|el acebo|остролист;🔴|la bola|ёлочный шар;🧦|la bota|рождественский сапожок;🧝|el elfo|эльф;🍪|la galleta de jengibre|имбирное печенье;🍇|las uvas|виноград;🎅|Papá Noel|Санта-Клаус;🛷|el trineo|сани;🔔|la campana|колокол;⛄|el muñeco de nieve|снеговик;🎱|la lotería de Navidad|рождественская лотерея;🦌|el reno|северный олень;🍬|el turrón|туррон;🎊|el confeti|конфетти;🛍️|las compras navideñas|рождественские покупки;🥂|el cava|кава (игристое вино);🍩|el roscón de reyes|пирог волхвов;💌|la postal|открытка".split(";").forEach(c=>{const[pic,es,ru]=c.split("|");const b=el("button","",$("cards"));el("span",pic,b).setAttribute("aria-hidden","true");const t=el("b",es,b);b.onclick=()=>{t.textContent=t.textContent===es?ru:es}});
+}
+</script>
+
 <script type="application/json" id="lessons">
 [
 {"id": "2", "title": "Objeto directo y Objeto indirecto", "topic": "Прямое и косвенное дополнения в испанском языке", "theory": "<p>Местоимения дополнения заменяют существительные, чтобы избежать повторов.</p><h3>1. Objeto Indirecto (Косвенное дополнение — Кому? / Для кого?)</h3><table><tr><th>Лицо</th><th>Местоимение</th></tr><tr><td>yo (мне)</td><td><b>me</b></td></tr><tr><td>tú (тебе)</td><td><b>te</b></td></tr><tr><td>él / ella / usted (ему / ей / Вам)</td><td><b>le</b> (se)</td></tr><tr><td>nosotros (нам)</td><td><b>nos</b></td></tr><tr><td>vosotros (вам)</td><td><b>os</b></td></tr><tr><td>ellos / ellas / ustedes (им / вам)</td><td><b>les</b> (se)</td></tr></table><p><i>Пример:</i> Doy el libro <b>a María</b> ➔ <b>Le</b> doy el libro. (Я даю ей книгу).</p><h3>2. Objeto Directo (Прямое дополнение — Кого? / Что?)</h3><table><tr><th>Лицо</th><th>Муж. род</th><th>Жен. род</th></tr><tr><td>yo (меня / мне)</td><td><b>me</b></td><td>me</td></tr><tr><td>tú (тебя / тебе)</td><td><b>te</b></td><td>te</td></tr><tr><td>él / ella / ud. (его / её / Вас)</td><td><b>lo</b></td><td><b>la</b></td></tr><tr><td>nosotros (нас)</td><td><b>nos</b></td><td>nos</td></tr><tr><td>vosotros (вас)</td><td><b>os</b></td><td>os</td></tr><tr><td>ellos / ellas / uds. (их / Вас)</td><td><b>los</b></td><td><b>las</b></td></tr></table><p><i>Пример:</i> Veo <b>el coche</b> ➔ <b>Lo</b> veo. (Я вижу его).</p><h3>3. Порядок местоимений в предложении</h3><p>Если в предложении есть и прямое, и косвенное дополнение одновременно, то <b>сначала идет косвенное (OI), а затем прямое (OD)</b>:</p><p>• <i>¿Me das el libro?</i> ➔ Sí, <b>te lo</b> doy. (Да, я тебе его даю).</p><p>⚠️ <b>Важное правило (Le lo ➔ Se lo):</b> Если местоимения <i>le</i> или <i>les</i> встречаются с <i>lo, la, los, las</i>, то первая частица (le/les) всегда заменяется на <b>se</b>.</p>", "quiz": [{"q": "1. ¿Vienes a la fiesta? — Sí, ___ invito a todos.", "opts": ["os", "las", "les"], "a": 0, "why": "Приглашаем вас (vosotros) -> os."}, {"q": "2. ¿Compras las flores para mamá? — Sí, ___ compro.", "opts": ["lo", "la", "las"], "a": 2, "why": "Las flores (жен. род, мн. число) заменяем на las."}, {"q": "3. ¿Dices la verdad a tu amigo? — Sí, ___ digo la verdad.", "opts": ["le", "lo", "te"], "a": 0, "why": "Косвенное дополнение для amigo (третье лицо ед. ч.) — le."}, {"q": "4. Превратите 'le doy el paquete' в вариант с местоимениями (se lo / le lo):", "opts": ["le lo doy", "se lo doy"], "a": 1, "why": "Правило замены le + lo превращается в se lo."}], "survey": ["¿Te parece difícil el tema de los pronombres de objeto directo e indirecto?", "¿Prefieres repasar con más ejemplos de diálogo?"]},
@@ -55,7 +160,7 @@ input[type=text],textarea{width:100%;border:1.5px solid var(--bd);background:var
 ]
 </script>
 <script type="application/json" id="texts">
-[{"id": "hp", "title": "Отрывок Гарри Поттера", "sub": "Уровень A2 · 10 слов · 3 вопроса · творческое задание", "text": "El señor Dursley era alto, [[grueso|grueso|толстый / крупный]] y no tenía bigote. Era director de una [[empresa|la empresa|компания / фирма]] llamada Grunnings, que hacía [[taladros|el taladro|дрель / сверло]].\n\nUn martes, el cielo amaneció gris, pero el señor Dursley no pensó que pasaría nada [[extraño|extraño|странный]]. Salió de su casa, se subió a su coche y [[condujo|conducir|водить машину / ехать]] hacia el trabajo.\n\nEn la [[esquina|la esquina|угол (улицы)]] de la calle, vio algo [[curioso|curioso|любопытный / необычный]]: un gato que leía un mapa. El señor Dursley [[parpadeó|parpadear|моргать]], miró otra vez y el gato ya no estaba allí. Miró hacia el cielo y vio pasar muchas [[lechuzas|la lechuza|сова]] volando [[a plena luz del día|a plena luz del día|среди бела дня]].", "q": [{"q": "1. ¿Qué hacía la empresa del señor Dursley?", "o": ["Hacía mapas", "Hacía taladros", "Vendía coches"], "a": 1, "why": "В тексте указано: «una empresa... que hacía taladros» (дрели)."}, {"q": "2. ¿Qué vio el señor Dursley en la esquina de la calle?", "o": ["Un gato que conducía un coche", "Un gato que leía un mapa", "Una lechuza durmiendo"], "a": 1, "why": "Он увидел кота, читающего карту: «un gato que leía un mapa»."}, {"q": "3. ¿Cómo volaban las lechuzas?", "o": ["Por la noche", "A plena luz del día", "En la casa"], "a": 1, "why": "Совы летали среди бела дня: «volando a plena luz del día»."}], "words": [["толстый / крупный", "grueso", "El señor Dursley era alto y grueso."], ["компания / фирма", "la empresa", "Trabaja en una empresa grande."], ["дрель / сверло", "el taladro", "Esta empresa hace taladros."], ["странный", "extraño", "No pensó que pasaría nada extraño."], ["водить машину / ехать", "conducir", "Condujo hacia el trabajo por la mañana."], ["угол (улицы)", "la esquina", "En la esquina de la calle vio algo curioso."], ["любопытный / необычный", "curioso", "Vio un detalle muy curioso."], ["моргать", "parpadear", "El señor Dursley parpadeó dos veces."], ["сова", "la lechuza", "Vio pasar muchas lechuzas en el cielo."], ["среди бела дня", "a plena luz del día", "Las lechuzas volaban a plena luz del día."]], "task": "Придумай и напиши 4 предложения на листке с использованием новых слов (grueso, empresa, taladro, extraño, conducir, esquina, curioso, parpadear, lechuza). Сфотографируй листок или запиши свой ответ на диктофон!"}]
+[{"id": "hp", "title": "Отрывок Гарри Поттера", "sub": "Уровень A2 · 10 слов · 3 вопроса · творческое задание", "text": "El señor Dursley era alto, [[grueso|grueso|толстый / крупный]] y no tenía bigote. Era director de una [[empresa|la empresa|компания / фирма]] llamada Grunnings, que hacía [[taladros|el taladro|дрель / сверло]].\n\nUn martes, el cielo amaneció gris, pero el señor Dursley no pensó que pasaría nada [[extraño|extraño|странный]]. Salió de su casa, se subió a su coche y [[condujo|conducir|водить машину / ехать]] hacia el trabajo.\n\nEn la [[esquina|la esquina|угол (улицы)]] de la calle, vio algo [[curioso|curioso|любопытный / необычный]]: un gato que leía un mapa. El señor Dursley [[parpadeó|parpadear|моргать]], miró otra vez y el gato ya no estaba allí. Miró hacia el cielo y vio pasar muchas [[lechuzas|la lechuza|сова]] volando [[a plena luz del día|a plena luz del día|среди бела дня]].", "q": [{"q": "1. ¿Qué hacía la empresa del señor Dursley?", "o": ["Hacía mapas", "Hacía taladros", "Vendía coches"], "a": 1, "why": "В тексте указано: «una empresa... que hacía taladros» (дрели)."}, {"q": "2. ¿Qué vio el señor Dursley en la esquina de la calle?", "o": ["Un gato que conducía un coche", "Un gato que leía un mapa", "Una lechuza durmiendo"], "a": 1, "why": "Он увидел кота, читающего карту: «un gato que leía un mapa»."}, {"q": "3. ¿Cómo volaban las lechuzas?", "o": ["Por la noche", "A plena luz del día", "En la casa"], "a": 1, "why": "Совы летали среди бела дня: «volando a plena luz del día»."}], "words": [["толстый / крупный", "grueso", "El señor Dursley era alto y grueso."], ["компания / фирма", "la empresa", "Trabaja en una empresa grande."], ["дрель / сверло", "el taladro", "Esta empresa hace taladros."], ["странный", "extraño", "No pensó que pasaría nada extraño."], ["водить машину / ехать", "conducir", "Condujo hacia el trabajo por la mañana."], ["угол (улицы)", "la esquina", "En la esquina de la calle vio algo curioso."], ["любопытный / необычный", "curioso", "Vio un detalle muy curioso."], ["моргать", "parpadear", "El señor Dursley parpadeó dos veces."], ["сова", "la lechuza", "Vio pasar muchas lechuzas en el cielo."], ["среди бела дня", "a plena luz del día", "Las lechuzas volaban a plena luz del día."]], "task": "Придумай и напиши 4 предложения на листке с использованием новых слов (grueso, empresa, taladro, extraño, conducir, esquina, curioso, parpadear, lechuza). Сфотографируй листок или запиши свой ответ на диктофон!"}, {"id": "pq", "title": "Los piqueros de patas azules", "sub": "Instinto Básico · A1–A2 · 6 слов · 3 вопроса · творческое задание", "text": "Los piqueros de patas azules son [[aves marinas|el ave marina|морская птица]] muy especiales. Tienen las patas de un color azul brillante. Este color muestra que están sanos y ayuda a atraer a su [[pareja|la pareja|пара]].\n\nViven cerca del mar, entre Perú y el golfo de California, y también en las islas Galápagos. Los machos y las hembras cuidan juntos a sus crías. La hembra pone de uno a tres [[huevos|el huevo|яйцо]] y los padres los cuidan unos 42 días.\n\nDurante el [[cortejo|el cortejo|ухаживание]], hacen un baile muy curioso: levantan las [[patas azules|las patas azules|голубые лапы]], abren las alas, silban y el macho puede regalar una piedra o un [[palo|el palo|палка]].", "words": [["морская птица", "el ave marina", "Los piqueros son aves marinas muy especiales."], ["голубые лапы", "las patas azules", "Levantan las patas azules durante el baile."], ["пара", "la pareja", "El color ayuda a atraer a su pareja."], ["яйцо", "el huevo", "La hembra pone de uno a tres huevos."], ["ухаживание", "el cortejo", "Durante el cortejo, hacen un baile muy curioso."], ["палка", "el palo", "El macho puede regalar una piedra o un palo."]], "q": [{"q": "1. ¿De qué color son las patas?", "o": ["Rojas", "Azul brillante", "Amarillas"], "a": 1, "why": "В тексте: «Tienen las patas de un color azul brillante» — лапы ярко-голубые."}, {"q": "2. ¿Dónde viven?", "o": ["En el desierto", "En las montañas de España", "Cerca del mar, entre Perú y el golfo de California, y en las islas Galápagos"], "a": 2, "why": "В тексте: «Viven cerca del mar, entre Perú y el golfo de California, y también en las islas Galápagos»."}, {"q": "3. ¿Qué hacen con los huevos?", "o": ["Los cuidan unos 42 días", "Los llevan al mar", "Los esconden bajo una piedra"], "a": 0, "why": "В тексте: «los padres los cuidan unos 42 días» — родители заботятся о яйцах около 42 дней."}], "task": "Напиши 3–4 предложения о птицах (piqueros) или о любом животном, используя новые слова (el ave marina, las patas azules, la pareja, el huevo, el cortejo, el palo). Запиши свой ответ на диктофон или напиши его в поле.", "img": "piqueros.jpg", "credit": "Фото: Kevin Schafer / Getty Images"}]
 </script>
 <script>
 const TX=JSON.parse(document.getElementById('texts').textContent);
@@ -131,7 +236,7 @@ function home(hw){
  app.innerHTML='<h1>Español A2</h1><p class="sub">Твоя академия — выбери тему</p>'+L.map(l=>{
   const s=store.get('st'+l.id);
   const t=tag(l.id);
-  return `<div class="card"><div class="lesson"><b>Занятие №${l.id}: ${l.title}</b><span class="sub">${l.topic}</span>${t}</div><div class="two"><a class="btn" href="#l${l.id}">📖 Правила</a><a class="btn" href="#h${l.id}">✏️ Выполнить задание</a>${l.words?`<a class="btn w" href="#w${l.id}">🗂 Учить слова</a>`:''}</div></div>`}).join('')+`<div class="card"><div class="lesson"><b>📚 Тексты</b><span class="sub">Чтение с подсвеченными словами (${TX.length})</span></div><div class="two"><a class="btn w" href="#tx">📖 Открыть тексты</a></div></div>`+`<div class="card"><div class="lesson"><b>⭐ Мои сохранённые слова</b><span class="sub">Слова для персональной тренировки (${getMy().length})</span></div><div class="two"><a class="btn w" href="#my">🗂 Учить мои слова</a></div></div>`;
+  return `<div class="card"><div class="lesson"><b>Занятие №${l.id}: ${l.title}</b><span class="sub">${l.topic}</span>${t}</div><div class="two"><a class="btn" href="#l${l.id}">📖 Правила</a><a class="btn" href="#h${l.id}">✏️ Выполнить задание</a>${l.words?`<a class="btn w" href="#w${l.id}">🗂 Учить слова</a>`:''}</div></div>`}).join('')+``+`<div class="card"><div class="lesson"><b>⭐ Мои сохранённые слова</b><span class="sub">Слова для персональной тренировки (${getMy().length})</span></div><div class="two"><a class="btn w" href="#my">🗂 Учить мои слова</a></div></div>`;
 }
 function lesson(l,hw){if(!hw){theory(l);return}
  let err=0;
@@ -170,7 +275,7 @@ function txPage(id){const t=TX.find(x=>x.id===id);if(!t){txList();return}
  let err=0,cs=0;
  const add=(e,r,c)=>{const a=getMy().filter(x=>x.t.toLowerCase()!==e.toLowerCase());a.push({t:e,r,c:c||'Из текста: '+t.title});store.set('my',JSON.stringify(a))};
  const tt=m=>{toast.textContent=m;toast.style.display='block';setTimeout(()=>toast.style.display='none',1800)};
- const s1=`<h2>Чтение отрывка и новая лексика</h2><div class="card story hp-text">${HPW(t.text)}</div><h2>Словарь</h2><div class="card">${t.words.map((w,i)=>`<div class="vrow"><span>🔹 <b>${esc(w[1])}</b> — ${esc(w[0])}</span><button class="vadd" data-i="${i}">➕</button></div>`).join('')}<button class="btn" id="vall" style="width:100%">Добавить все слова в карточки</button></div>`;
+ const s1=`<h2>Чтение отрывка и новая лексика</h2><div class="card story hp-text">${HPW(t.text)}</div>${t.img?`<figure class="fig"><img src="${t.img}" alt="${esc(t.title)}" onerror="this.parentElement.style.display='none'"><figcaption>${esc(t.credit||'')}</figcaption></figure>`:''}<h2>Словарь</h2><div class="card">${t.words.map((w,i)=>`<div class="vrow"><span>🔹 <b>${esc(w[1])}</b> — ${esc(w[0])}</span><button class="vadd" data-i="${i}">➕</button></div>`).join('')}<button class="btn" id="vall" style="width:100%">Добавить все слова в карточки</button></div>`;
  const s2=`<h2>Практика и творческое задание</h2>`+t.q.map((q,i)=>`<div class="card" data-hq="${i}"><div class="q">${esc(q.q)}</div><div class="opts">${q.o.map((o,j)=>`<button class="opt" data-j="${j}">${esc(o)}</button>`).join('')}</div><div class="fb"></div></div>`).join('')+`<h2>Творческое задание</h2><div class="card"><div class="q">${esc(t.task)}</div><textarea rows="4" id="ctx" placeholder="Escribe aquí…"></textarea><button class="btn rec" style="margin-top:8px">🎙 Записать</button><audio controls hidden style="width:100%;margin-top:8px"></audio></div><div class="fb" id="finfb"></div>`;
  app.innerHTML=`<a class="back" href="#tx">‹ Все тексты</a><h1>${t.title}</h1><div class="dots" id="dots"></div><section class="step">${s1}</section><section class="step">${s2}</section><div class="nav"><button class="btn" id="bk">← Назад</button><button class="btn" id="nx">Далее →</button><button class="btn" id="fin">Завершить</button></div>`;
  const dots=document.getElementById('dots'),bk=document.getElementById('bk'),nx=document.getElementById('nx'),fin=document.getElementById('fin'),ta=document.getElementById('ctx'),au=app.querySelector('audio');
@@ -186,7 +291,7 @@ function txPage(id){const t=TX.find(x=>x.id===id);if(!t){txList();return}
  app.oninput=app.onchange=()=>setTimeout(upd,0);
  app.onclick=e=>{const m=e.target.closest('.hp-word');if(m)openModal({t:m.dataset.es,r:m.dataset.ru,c:'Из текста: '+t.title});setTimeout(upd,0)};
  show(0)}
-function route(){const hh=location.hash,m=hh.match(/^#([lhw])(\d+)$/),l=m&&L.find(x=>x.id===m[2]);hh==='#tx'?txList():hh.startsWith('#tx-')?txPage(hh.slice(4)):hh==='#my'?myWords():l?(m[1]==='w'&&l.words?cards(l):lesson(l,m[1]==='h')):home(hh==='#hw');window.scrollTo(0,0)}
+function route(){const hh=location.hash,m=hh.match(/^#([lhw])(\d+)$/),l=m&&L.find(x=>x.id===m[2]);hh==='#navidad'?navidad():hh==='#my'?myWords():l?(m[1]==='w'&&l.words?cards(l):lesson(l,m[1]==='h')):(home(hh==='#hw'),hh||(app.querySelector('h1')||app).insertAdjacentHTML(app.querySelector('h1')?'afterend':'afterbegin','<a class="card lesson" href="#navidad"><b>🎄 La Navidad</b>Слова, текст и задания</a>'));window.scrollTo(0,0)}
 addEventListener('hashchange',route);route();
 
 ;(function(){const H=s=>{let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return h+':'+s.length};
@@ -194,6 +299,6 @@ async function chk(){try{const r=await fetch(location.pathname+'?nc='+Date.now()
 if(o&&o!==h)location.replace(location.pathname+'?v='+Date.now())}catch(e){}}
 chk();document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})})();
 </script>
-<script>if('serviceWorker' in navigator){addEventListener('load',()=>{navigator.serviceWorker.register('./service-worker.js').catch(()=>{})})}</script>
+<script>for(let i=0;i<28;i++){const f=document.createElement('span');f.textContent='❄';f.className='flake';f.setAttribute('aria-hidden','true');f.style.cssText=`left:${Math.random()*94}%;font-size:${10+Math.random()*12}px;animation-duration:${8+Math.random()*9}s;animation-delay:${-Math.random()*17}s`;document.body.append(f)}</script>
 </body>
 </html>
